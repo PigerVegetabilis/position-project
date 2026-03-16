@@ -1,0 +1,52 @@
+:root {
+  --scrollbar-track: orange;
+  --scrollbar-thumb: blue;
+  --scrollbar-button: aqua;
+  --scrollbar-size: 20px;
+  --scrollbar-radius: 20px;
+  --scrollbar-thumb-border: 3px solid orange;
+}
+
+/* Firefox (в т.ч. мобильный) */
+html,
+body,
+.mobileblock {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: auto;
+}
+
+/* Chromium/Safari */
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+.mobileblock::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+.mobileblock::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--scrollbar-radius);
+  border: var(--scrollbar-thumb-border);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.mobileblock::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+}
+
+html::-webkit-scrollbar-button,
+body::-webkit-scrollbar-button,
+.mobileblock::-webkit-scrollbar-button {
+  background-color: var(--scrollbar-button);
+}
+
+/* На мобильных делаем скроллбар “стабильнее” именно у mobileblock */
+@media (max-width: 768px) {
+  .mobileblock {
+    overflow: scroll;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+  }
+}
